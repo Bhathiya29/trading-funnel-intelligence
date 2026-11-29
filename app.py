@@ -1,3 +1,4 @@
+import re
 import os
 import sqlite3
 from pathlib import Path
@@ -53,8 +54,8 @@ def load_data():
 
 def generate_commentary(funnel, channels):
     """
-    Use an LLM when an API key is available.
-    Otherwise, produce a transparent, deterministic fallback.
+    This is where we use a LLM for intelligence.
+    Otherwise, we produce a transparent, deterministic fallback.
     """
 
     registrations = int(
@@ -94,6 +95,7 @@ def generate_commentary(funnel, channels):
 
             response = client.responses.create(
                 model="gpt-4o-mini",
+                # PROMPT DESIGN 
                 instructions=(
                     "You are an analytics engineer. "
                     "Explain the verified trading funnel metrics "
